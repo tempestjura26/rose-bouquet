@@ -4,281 +4,248 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Bouquet For You 🌹</title>
-
+<title>Project Everrose 🌹</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: radial-gradient(circle at center, #40152f, #100812 75%);
-  color: #fff0f5;
-  font-family: Georgia, serif;
-  text-align: center;
-  overflow-x: hidden;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#030105;color:white;
+ font-family:Georgia,serif;overflow:hidden;
 }
-
-#intro {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  background: radial-gradient(circle, #56213f, #100812);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 25px;
-  transition: opacity 1s;
+canvas{position:fixed;inset:0;width:100%;height:100%}
+#intro{
+ position:fixed;inset:0;z-index:5;
+ background:radial-gradient(circle,#210b20,#030105 70%);
+ display:flex;flex-direction:column;
+ justify-content:center;align-items:center;
+ text-align:center;padding:25px;
+ transition:opacity 1.5s;
 }
-
-#intro h1 {
-  font-size: 36px;
-  font-weight: normal;
-  color: #ffc4dc;
+#intro h1{
+ color:#ff9bcf;font-size:clamp(32px,9vw,54px);
+ font-weight:normal;text-shadow:0 0 25px #ff4fae;
 }
-
-#intro p { color: #f5c9dc; }
-
-button {
-  border: 1px solid #f6a8ca;
-  background: #a83d70;
-  color: white;
-  padding: 14px 28px;
-  border-radius: 30px;
-  font-size: 16px;
-  cursor: pointer;
-  margin-top: 20px;
+#intro p{color:#d9b7ce;letter-spacing:2px}
+button{
+ border:1px solid #ff9bcf;color:#fff;
+ background:linear-gradient(120deg,#4b1740,#a52d70);
+ padding:15px 30px;border-radius:30px;
+ font-size:15px;letter-spacing:2px;
+ margin-top:25px;cursor:pointer;
+ box-shadow:0 0 25px #c52c84;
 }
-
-button:active { transform: scale(.96); }
-
-main {
-  padding: 35px 15px 60px;
-  max-width: 600px;
-  margin: auto;
+#message{
+ position:fixed;z-index:3;bottom:7%;
+ left:50%;transform:translateX(-50%);
+ width:min(88%,400px);text-align:center;
+ opacity:0;transition:opacity 2s;
+ pointer-events:none;
 }
-
-h2 {
-  font-weight: normal;
-  color: #ffc4dc;
-  font-size: 30px;
+#message h2{
+ color:#ff9bcf;font-weight:normal;
+ font-size:clamp(25px,7vw,36px);
+ text-shadow:0 0 18px #ff4fae;
 }
-
-.subtitle {
-  color: #e9b5cd;
-  font-style: italic;
-}
-
-.bouquet {
-  width: 100%;
-  max-width: 440px;
-  margin: 20px auto;
-  filter: drop-shadow(0 0 18px #e75c9b55);
-}
-
-.rose {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: sway 4s ease-in-out infinite alternate;
-}
-
-.rose:nth-of-type(even) {
-  animation-delay: -2s;
-}
-
-@keyframes sway {
-  from { transform: rotate(-3deg); }
-  to { transform: rotate(3deg); }
-}
-
-.petals {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 2;
-}
-
-.petal {
-  position: absolute;
-  top: -30px;
-  width: 13px;
-  height: 18px;
-  background: #f7a5c8;
-  border-radius: 80% 10% 80% 10%;
-  opacity: .65;
-  animation: fall linear infinite;
-}
-
-@keyframes fall {
-  to {
-    transform: translateY(110vh) rotate(720deg);
-  }
-}
-
-.message {
-  margin: 25px auto;
-  padding: 22px;
-  border: 1px solid #b85d88;
-  border-radius: 18px;
-  background: #ffffff0a;
-  line-height: 1.8;
-  color: #f8d6e5;
-}
-
-#musicButton {
-  background: transparent;
-  border-color: #e99abc;
+#message p{color:#e9d5e2;line-height:1.7;font-size:15px}
+#music{
+ position:fixed;right:17px;top:17px;z-index:4;
+ margin:0;padding:10px 15px;font-size:11px;
+ opacity:0;transition:opacity 2s;
 }
 </style>
 </head>
-
 <body>
 
+<canvas id="scene"></canvas>
+<p>A little thank-you, from the heart. 💗</p>
 <div id="intro">
-  <h1>A Little Something For You 🌹</h1>
-  <p>I've prepared something special...</p>
-  <button onclick="openGift()">Open your gift ♡</button>
+ <p>TO THE PEOPLE WHO MAKE LIFE BEAUTIFUL</p>
+ <h1>Everrose</h1>
+ 
+ <button id="open">OPEN YOUR GIFT ✨</button>
 </div>
 
-<div class="petals" id="petals"></div>
+<button id="music">♫ MUSIC OFF</button>
 
-<main>
-  <h2>A Bouquet For You</h2>
-  <p class="subtitle">A little beauty, just because.</p>
+<div id="message">
+ <h2>To My Wonderful Friends</h2>
+ <p>
+ Some people enter your life and make ordinary days feel special.
+I'm genuinely thankful for every laugh, every conversation, every little moment and every memory we've made.
+To my friends, thank you for being part of my story. You make life a little more beautiful. 💗
+ <br><br>
+ With gratitude, always. 🌹
+ </p>
+</div>
 
-  <svg class="bouquet" viewBox="0 0 400 440"
-       xmlns="http://www.w3.org/2000/svg">
-
-    <defs>
-      <linearGradient id="wrap" x2="0" y2="1">
-        <stop stop-color="#f4b8ce"/>
-        <stop offset="1" stop-color="#a84d76"/>
-      </linearGradient>
-      <radialGradient id="flower">
-        <stop stop-color="#ffb1d0"/>
-        <stop offset=".65" stop-color="#d83d78"/>
-        <stop offset="1" stop-color="#8e174c"/>
-      </radialGradient>
-    </defs>
-
-    <!-- Stems -->
-    <g stroke="#668b59" stroke-width="5" fill="none">
-      <path d="M200 190 L200 365"/>
-      <path d="M145 155 L190 365"/>
-      <path d="M255 155 L210 365"/>
-      <path d="M105 205 L185 365"/>
-      <path d="M295 205 L215 365"/>
-    </g>
-
-    <!-- Leaves -->
-    <g fill="#65965e">
-      <ellipse cx="158" cy="265" rx="27" ry="10" transform="rotate(35 158 265)"/>
-      <ellipse cx="239" cy="280" rx="28" ry="10" transform="rotate(-35 239 280)"/>
-      <ellipse cx="175" cy="315" rx="25" ry="9" transform="rotate(25 175 315)"/>
-      <ellipse cx="226" cy="330" rx="25" ry="9" transform="rotate(-25 226 330)"/>
-    </g>
-
-    <!-- Rose flowers -->
-    <g class="rose" fill="url(#flower)">
-      <g transform="translate(200 95)">
-        <circle r="43"/>
-        <ellipse rx="15" ry="34" fill="#f889b2"/>
-        <ellipse rx="15" ry="34" fill="#f889b2" transform="rotate(60)"/>
-        <ellipse rx="15" ry="34" fill="#f889b2" transform="rotate(120)"/>
-        <circle r="12" fill="#a91e59"/>
-      </g>
-      <g transform="translate(125 145)">
-        <circle r="35"/>
-        <ellipse rx="13" ry="28" fill="#ff9fc3"/>
-        <ellipse rx="13" ry="28" fill="#ff9fc3" transform="rotate(60)"/>
-        <ellipse rx="13" ry="28" fill="#ff9fc3" transform="rotate(120)"/>
-        <circle r="10" fill="#a91e59"/>
-      </g>
-      <g transform="translate(275 145)">
-        <circle r="35"/>
-        <ellipse rx="13" ry="28" fill="#ff9fc3"/>
-        <ellipse rx="13" ry="28" fill="#ff9fc3" transform="rotate(60)"/>
-        <ellipse rx="13" ry="28" fill="#ff9fc3" transform="rotate(120)"/>
-        <circle r="10" fill="#a91e59"/>
-      </g>
-      <g transform="translate(95 215)">
-        <circle r="28"/>
-        <ellipse rx="11" ry="23" fill="#ff9fc3"/>
-        <ellipse rx="11" ry="23" fill="#ff9fc3" transform="rotate(60)"/>
-        <ellipse rx="11" ry="23" fill="#ff9fc3" transform="rotate(120)"/>
-        <circle r="9" fill="#a91e59"/>
-      </g>
-      <g transform="translate(305 215)">
-        <circle r="28"/>
-        <ellipse rx="11" ry="23" fill="#ff9fc3"/>
-        <ellipse rx="11" ry="23" fill="#ff9fc3" transform="rotate(60)"/>
-        <ellipse rx="11" ry="23" fill="#ff9fc3" transform="rotate(120)"/>
-        <circle r="9" fill="#a91e59"/>
-      </g>
-    </g>
-
-    <!-- Bouquet wrapping -->
-    <path d="M75 230 Q200 270 325 230 L255 405 Q200 425 145 405 Z"
-          fill="url(#wrap)" stroke="#f8c4d9" stroke-width="3"/>
-    <path d="M145 300 Q200 320 255 300 L200 350 Z"
-          fill="#e88db1" opacity=".8"/>
-    <path d="M200 345 L200 395" stroke="#ffe1ec" stroke-width="3"/>
-    <path d="M165 365 Q200 340 235 365 Q200 395 165 365"
-          fill="#f6c2d8" stroke="#fff0f5" stroke-width="2"/>
-  </svg>
-
-  <div class="message">
-    <h2>Just For You ♡</h2>
-    <p>
-      Sometimes the simplest gestures mean the most.
-      So here's a little bouquet to brighten your day.
-      May your days always have a little beauty in them,
-      just like these flowers.
-    </p>
-    <p>With love, ♡</p>
-  </div>
-
-  <button id="musicButton" onclick="toggleMusic()">
-    ♫ Play music
-  </button>
-
-  <audio id="music" loop>
-    <source src="music.mp3" type="audio/mpeg">
-  </audio>
-</main>
+<audio id="song" loop>
+ <source src="music.mp3" type="audio/mpeg">
+</audio>
 
 <script>
-function openGift() {
-  const intro = document.getElementById("intro");
-  intro.style.opacity = "0";
-  setTimeout(() => intro.style.display = "none", 1000);
-  document.getElementById("music").play().catch(() => {});
+const canvas=document.getElementById("scene");
+const ctx=canvas.getContext("2d");
+let W,H,DPR,particles=[],petals=[],started=false;
+const rand=(a,b)=>Math.random()*(b-a)+a;
+
+function resize(){
+ DPR=Math.min(devicePixelRatio||1,1.5);
+ W=innerWidth;H=innerHeight;
+ canvas.width=W*DPR;canvas.height=H*DPR;
+ ctx.setTransform(DPR,0,0,DPR,0,0);
+ createArtwork();
+}
+addEventListener("resize",resize);
+
+function rose(cx,cy,r){
+ let paths="";
+ for(let i=0;i<8;i++){
+  let a=i*Math.PI/4;
+  let x=cx+Math.cos(a)*r*.23;
+  let y=cy+Math.sin(a)*r*.23;
+  paths+=`<path d="M ${cx} ${cy}
+   C ${x-r*.9} ${y-r*.9},${x+r*1.1} ${y-r*.8},
+   ${cx+Math.cos(a)*r*.8} ${cy+Math.sin(a)*r*.8}
+   C ${cx+Math.cos(a+1)*r*.4} ${cy+Math.sin(a+1)*r*.4},
+   ${cx-r*.6} ${cy-r*.2},${cx} ${cy}"
+   fill="#ff4eae" stroke="#ffb5dc" stroke-width="1.5"/>`;
+ }
+ return paths+
+ `<circle cx="${cx}" cy="${cy}" r="${r*.25}" fill="#ffd0e8"/>
+ <circle cx="${cx}" cy="${cy}" r="${r*.11}" fill="#a51d70"/>`;
 }
 
-function toggleMusic() {
-  const music = document.getElementById("music");
-  const button = document.getElementById("musicButton");
+function createArtwork(){
+ particles=[];
+ let scale=Math.min(W/390,H/700,1.25);
+ let centerX=W/2, baseY=H*.69;
+ let flowers=[
+  [-90,-170,37],[-38,-225,43],[24,-245,48],
+  [88,-205,39],[0,-155,34]
+ ];
+ let svg=`<svg xmlns="http://www.w3.org/2000/svg"
+ width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+ <g transform="translate(${centerX} ${baseY}) scale(${scale})">`;
 
-  if (music.paused) {
-    music.play();
-    button.textContent = "♫ Pause music";
-  } else {
-    music.pause();
-    button.textContent = "♫ Play music";
+ // Stems
+ svg+=`<g fill="none" stroke="#4bc78a" stroke-width="5"
+ stroke-linecap="round">`;
+ flowers.forEach(([x,y])=>{
+  svg+=`<path d="M ${x} ${y} Q ${x-12} -60 ${x*.3} 0"/>`;
+ });
+ svg+=`</g>`;
+
+ // Leaves
+ svg+=`<g fill="#218d60" stroke="#8cf5b8" stroke-width="1.5">`;
+ [[-55,-80],[-22,-50],[48,-80],[72,-105],[-75,-130],[20,-115]].forEach(([x,y])=>{
+  svg+=`<path d="M ${x} ${y} q -45 -45 -50 -5 q 25 35 50 5"/>
+  <path d="M ${x} ${y} q 45 -45 50 -5 q -25 35 -50 5"/>`;
+ });
+ svg+=`</g>`;
+
+ // Roses
+ flowers.forEach(([x,y,r])=>svg+=rose(x,y,r));
+
+ // Ribbon
+ svg+=`<g fill="none" stroke="#e6c9e5" stroke-width="5">
+ <path d="M -45 -5 Q -100 55 -85 95 Q -50 80 0 15
+ Q 50 80 85 95 Q 100 55 45 -5"/>
+ <path d="M -12 15 Q -45 80 -25 115 L 0 45
+ Q 25 115 25 115 Q 45 80 12 15"/>
+ </g>
+ <ellipse cx="0" cy="15" rx="13" ry="10"
+ fill="#f6d4ef" stroke="#fff" stroke-width="2"/>
+ </g></svg>`;
+
+ let img=new Image();
+ img.onload=()=>{
+  ctx.clearRect(0,0,W,H);
+  ctx.drawImage(img,0,0,W,H);
+  let data=ctx.getImageData(0,0,W,H).data;
+  let step=4;
+  for(let y=0;y<H;y+=step){
+   for(let x=0;x<W;x+=step){
+    let i=(y*W+x)*4;
+    if(data[i+3]>80){
+     let color=`rgba(${data[i]},${data[i+1]},${data[i+2]},`;
+     particles.push({
+      x:x+rand(-2,2),y:y+rand(-2,2),
+      ox:x,oy:y,color,
+      size:rand(.7,1.8),phase:rand(0,6.28)
+     });
+    }
+   }
   }
+ };
+ img.src="data:image/svg+xml;charset=utf-8,"+
+ encodeURIComponent(svg);
 }
 
-for (let i = 0; i < 24; i++) {
-  const petal = document.createElement("div");
-  petal.className = "petal";
-  petal.style.left = Math.random() * 100 + "%";
-  petal.style.animationDuration = (6 + Math.random() * 8) + "s";
-  petal.style.animationDelay = (Math.random() * 10) + "s";
-  document.getElementById("petals").appendChild(petal);
+function draw(){
+ ctx.fillStyle="rgba(3,1,5,.22)";
+ ctx.fillRect(0,0,W,H);
+
+ let t=Date.now()*.001;
+ particles.forEach(p=>{
+  let glow=.55+.45*Math.sin(t*2+p.phase);
+  ctx.beginPath();
+  ctx.fillStyle=p.color+glow+")";
+  ctx.shadowBlur=8*glow;
+  ctx.shadowColor="#ff65bd";
+  ctx.arc(p.ox+Math.sin(t+p.phase)*1.2,
+   p.oy+Math.cos(t*.8+p.phase)*1.2,
+   p.size,0,Math.PI*2);
+  ctx.fill();
+ });
+ ctx.shadowBlur=0;
+
+ if(started){
+  if(Math.random()<.12){
+   petals.push({
+    x:rand(0,W),y:-15,
+    speed:rand(.5,1.5),size:rand(4,9),
+    drift:rand(-.5,.5),rotation:rand(0,6)
+   });
+  }
+  petals.forEach(p=>{
+   p.y+=p.speed;p.x+=p.drift;
+   p.rotation+=.015;
+   ctx.save();ctx.translate(p.x,p.y);
+   ctx.rotate(p.rotation);
+   ctx.fillStyle="rgba(255,120,190,.65)";
+   ctx.beginPath();
+   ctx.ellipse(0,0,p.size,p.size*.55,0,0,Math.PI*2);
+   ctx.fill();ctx.restore();
+  });
+  petals=petals.filter(p=>p.y<H+20);
+ }
+ requestAnimationFrame(draw);
 }
+
+resize();
+draw();
+
+document.getElementById("open").onclick=()=>{
+ started=true;
+ document.getElementById("intro").style.opacity="0";
+ setTimeout(()=>document.getElementById("intro").remove(),1500);
+ document.getElementById("message").style.opacity="1";
+ document.getElementById("music").style.opacity="1";
+ const song=document.getElementById("song");
+ song.play().then(()=>{
+  document.getElementById("music").textContent="♫ MUSIC ON";
+ }).catch(()=>{});
+};
+
+document.getElementById("music").onclick=()=>{
+ const song=document.getElementById("song");
+ if(song.paused){
+  song.play();
+  document.getElementById("music").textContent="♫ MUSIC ON";
+ }else{
+  song.pause();
+  document.getElementById("music").textContent="♫ MUSIC OFF";
+ }
+};
 </script>
-
 </body>
 </html>
