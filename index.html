@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    circle, #452038, #160d19, #08060c
+  );
+  color: #ffc5dc;
+  font-family: Georgia, serif;
+}
+
+.scene {
+  text-align: center;
+  position: relative;
+}
+
+.bouquet {
+  position: relative;
+  width: 280px;
+  height: 260px;
+  animation: sway 4s ease-in-out infinite;
+}
+
+.rose {
+  position: absolute;
+  font-size: 65px;
+  filter: drop-shadow(0 0 12px #ff75a8);
+}
+
+.stems {
+  position: absolute;
+  top: 100px;
+  left: 40px;
+  width: 200px;
+  height: 155px;
+  background: linear-gradient(
+    90deg, #173c28, #598759, #173c28
+  );
+  clip-path: polygon(0 0, 100% 0, 58% 100%, 42% 100%);
+}
+
+h1 {
+  font-weight: normal;
+  letter-spacing: 4px;
+  text-shadow: 0 0 15px #ff75a8;
+}
+
+.petal {
+  position: fixed;
+  top: -30px;
+  pointer-events: none;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translate(70px, 110vh) rotate(360deg);
+  }
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+</style>
+</head>
+
+<body>
+<div class="scene">
+  <div class="bouquet">
+    <div class="stems"></div>
+    <span class="rose" style="top:35px;left:15px">🌹</span>
+    <span class="rose" style="top:5px;left:65px">🌹</span>
+    <span class="rose" style="top:0;left:120px">🌹</span>
+    <span class="rose" style="top:20px;left:175px">🌹</span>
+    <span class="rose" style="top:65px;left:60px">🌹</span>
+    <span class="rose" style="top:55px;left:120px">🌹</span>
+    <span class="rose" style="top:75px;left:170px">🌹</span>
+  </div>
+
+  <h1>For you</h1>
+  <p>A little bouquet that never fades.</p>
+</div>
+
+<script>
+for (let i = 0; i < 18; i++) {
+  const petal = document.createElement("span");
+  petal.className = "petal";
+  petal.textContent = "🌸";
+  petal.style.left = Math.random() * 100 + "vw";
+  petal.style.fontSize = 12 + Math.random() * 16 + "px";
+  petal.style.animationDuration = 5 + Math.random() * 7 + "s";
+  petal.style.animationDelay = -Math.random() * 10 + "s";
+  document.body.appendChild(petal);
+}
+</script>
+</body>
+</html>
